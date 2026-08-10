@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "schemahandshake"
+version = "0.1.0"
+description = "Verify rolling compatibility between SQLAlchemy application versions and PostgreSQL schema versions."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "DevFoundry Labs" }]
+keywords = ["postgresql", "sqlalchemy", "database", "migration", "compatibility", "ci"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Database",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "pydantic>=2.11,<3",
+  "rich>=13.9,<15",
+  "sqlglot>=26,<30",
+  "typer>=0.16,<1",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2,<4"]
+dev = [
+  "build>=1.2,<2",
+  "mypy>=1.15,<2",
+  "pip-audit>=2.9,<3",
+  "pytest>=9.0.3,<10",
+  "pytest-cov>=6,<7",
+  "ruff>=0.11,<1",
+  "SQLAlchemy>=2.0,<3",
+]
+
+[project.scripts]
+schemahandshake = "schemahandshake.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/DevFoundry-labs/schemahandshake"
+Documentation = "https://github.com/DevFoundry-labs/schemahandshake#readme"
+Issues = "https://github.com/DevFoundry-labs/schemahandshake/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/schemahandshake"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".pytest-tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "S", "C4", "PTH"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["schemahandshake"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers --strict-config --basetemp=.pytest-tmp"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["schemahandshake"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

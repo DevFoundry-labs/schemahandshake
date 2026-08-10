@@ -1,0 +1,25 @@
+name: Adapter request
+description: Propose support for an ORM, schema source, or dialect.
+title: "[Adapter]: "
+labels: [adapter]
+body:
+  - type: input
+    id: ecosystem
+    attributes:
+      label: ORM, schema source, or dialect
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Representative syntax
+      description: Provide small sanitized examples, including dynamic or unsupported cases.
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Compatibility decision enabled
+    validations:
+      required: true
+
