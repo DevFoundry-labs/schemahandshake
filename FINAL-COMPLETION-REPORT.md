@@ -29,7 +29,9 @@ SchemaHandshake v0.1.0 is a local-first Python CLI that statically verifies roll
 
 - Repository: https://github.com/DevFoundry-labs/schemahandshake
 - Release target: https://github.com/DevFoundry-labs/schemahandshake/releases/tag/v0.1.0
-- Hosted CI and release status will be finalized during publication.
+- Hosted CI: passed on Ubuntu and Windows, including tests, type checks, lint, demo, and package build.
+- CodeQL: passed.
+- Release status will be finalized during publication.
 
 ## Known boundaries
 
