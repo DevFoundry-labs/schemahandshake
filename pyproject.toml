@@ -24,8 +24,8 @@ classifiers = [
 ]
 dependencies = [
   "pydantic>=2.11,<3",
-  "rich>=13.9,<15",
-  "sqlglot>=26,<30",
+  "rich>=13.9,<16",
+  "sqlglot>=26,<31",
   "typer>=0.16,<1",
 ]
 
